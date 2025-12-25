@@ -177,20 +177,20 @@ or Ports B and C - but not both.
 | PA10    |                     |                  |                                 |
 | PA11    | USB DM              |                  |                                 |
 | PA12    | USB DP              |                  |                                 |
-| PA13    | SWD                 |                  |                                 |
+| PA13    | SWD                 |                  | Note¹                           |
 | PA14    | SWD                 |                  |                                 |
 | PA15    | T2CH1 / TX7         | TAIL             |                                 |
 |||||
 | PB0     | T3CH3               | Servo 3          |                                 |
 | PB1     | T3CH4               | Servo 4          |                                 |
 | PB2     |                     |                  |                                 |
-| PB3     |                     |                  |                                 |
+| PB3     | SWO                 |                  | Note¹                           |
 | PB4     | T3CH1               | Servo 1          |                                 |
 | PB5     | T3CH2               | Servo 2          |                                 |
 | PB6     | T4CH1 / TX1 / SCL1  | AUX              |                                 |
 | PB7     | T4CH2 / RX1 / SDA1  | SBUS             |                                 |
-| PB8     | T16CH1              | Gyro SYNC        | For ICM4x                       |
-| PB9     | T16CH2              | Gyro INT         |                                 |
+| PB8     | T16CH1              | Gyro INT         | Note²                           |
+| PB9     | T16CH2              | Gyro INT         | Note²                           |
 | PB10    | TX3 / SCL2 / T2CH3  | Port C           |                                 |
 | PB11    | RX3 / SDA2 / T2CH4  | Port C           |                                 |
 | PB12    | SPI2 NSS            | Flash            |                                 |
@@ -211,12 +211,12 @@ or Ports B and C - but not both.
 | PC10    |                     |                  |                                 |
 | PC11    |                     |                  |                                 |
 | PC12    | TX5                 | Port E           |                                 |
-| PC13    | GPIO                | BEEPER           | Optional                        |
-| PC14    | GPIO                | LED Green        |                                 |
-| PC15    | GPIO                | LED Red          |                                 |
+| PC13    |                     |                  | Note³                           |
+| PC14    |                     |                  |                                 |
+| PC15    |                     |                  |                                 |
 |||||
-| PD0     |                     |                  |                                 |
-| PD1     |                     |                  |                                 |
+| PD0     | GPIO                | LED Green        |                                 |
+| PD1     | GPIO                | LED Red          |                                 |
 | PD2     | RX5                 | Port E           |                                 |
 | PD3     |                     |                  |                                 |
 | PD4     |                     |                  |                                 |
@@ -243,13 +243,18 @@ or Ports B and C - but not both.
 | PE8     |                     |                  |                                 |
 | PE9     |                     |                  |                                 |
 | PE10    |                     |                  |                                 |
-| PE11    |                     |                  |                                 |
-| PE12    |                     |                  |                                 |
-| PE13    |                     |                  |                                 |
-| PE14    |                     |                  |                                 |
+| PE11    | SPI4 NSS            |                  |                                 |
+| PE12    | SPI4 SCK            |                  |                                 |
+| PE13    | SPI4 MISO           |                  |                                 |
+| PE14    | SPI4 MOSI           |                  |                                 |
 | PE15    |                     |                  |                                 |
 |||||
 
+¹ For easy debugging, GND,3V3,SWDIO,SWCLK,SWO test pads (test points) should be available on the PCB.
+
+² Both INT1 and INT2 should be connected with ICM4x gyros
+
+³ The current on this pin must not exceed 3mA
 
 
 ## ADC Inputs
@@ -259,8 +264,12 @@ functions, while the rest are free.
 
 The ADC inputs are limited to 3.3V, and thus require voltage dividers and protection diodes.
 
+The resistors should have at least 1% precision.
 
-| Usage    |  Vmax    | Vreso    | R1       | R2         |   C         |
+Example divider values can be found below.
+
+
+| Usage    | Vmax     | Vreso    | R1       | R2         |  C          |
 | -------- | -------- | -------- |--------- | ---------- | ----------- |
 | Bat 16S  | 80V      | 20mV     | 243k     | 10k2       | 560nF       |
 | Bat 8S   | 40V      | 10mV     | 162k     | 14k2       | 390nF       |

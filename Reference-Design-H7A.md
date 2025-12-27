@@ -76,9 +76,9 @@ The connector type is 4-pin JST-GH, with the following pinout:
 
 | Pin1 | Pin2 | Pin3 | Pin4 |
 | ---- | ---- | ---- | ---- |
-| TX   | RX   | 5V   | GND  |
+| PA0  | PA1  | 5V   | GND  |
 
-The signal pins are connected to PA0 (TX) and PA1 (RX) on UART4.
+The signal pins are connected by default to TX (PA0) and RX (PA1) on UART4.
 
 Port A can be also used as an RPM input port for two RPM signals,
 or two voltage inputs for the ADC.
@@ -92,9 +92,9 @@ The connector type is 4-pin JST-GH, with the following pinout:
 
 | Pin1 | Pin2 | Pin3 | Pin4 |
 | ---- | ---- | ---- | ---- |
-| TX   | RX   | 5V   | GND  |
+| PC6  | PC7  | 5V   | GND  |
 
-The signal pins are connected to PC6 (TX) and PC7 (RX) on UART6.
+The signal pins are connected by default to TX (PC6) and RX (PC7) on UART6.
 
 Port B can be also used for Camera Control, or for LED Strip.
 
@@ -105,12 +105,14 @@ Port C is a UART port or an I2C port. It shall be labelled with Ⓒ.
 
 The connector type is 4-pin JST-GH, with the following pinout:
 
-| Pin1   | Pin2   | Pin3 | Pin4 |
-| ------ | ------ | ---- | ---- |
-| TX/SCL | RX/SDA | 5V   | GND  |
+| Pin1  | Pin2  | Pin3 | Pin4 |
+| ----- | ----- | ---- | ---- |
+| PB10  | PB11  | 5V   | GND  |
 
-The signal pins are connected to PB10 (TX) and PB11 (RX) on UART3.
+The signal pins are connected by default to TX (PB10) and RX (PB11) on UART3.
 
+
+### Expansion Port E
 
 ### Expansion Port E
 
@@ -123,9 +125,9 @@ The external connector type is 4-pin JST-GH, with the following pinout:
 
 | Pin1 | Pin2 | Pin3 | Pin4 |
 | ---- | ---- | ---- | ---- |
-| TX   | RX   | 5V   | GND  |
+| PC12 | PD2  | 5V   | GND  |
 
-The signal pins are connected to PC12 (TX) and PD2 (RX) on UART5.
+The signal pins are connected by default to TX (PC12) and RX (PD2) on UART5.
 
 
 ### Expansion Port F
@@ -136,9 +138,9 @@ The external connector type is 4-pin JST-GH, with the following pinout:
 
 | Pin1 | Pin2 | Pin3 | Pin4 |
 | ---- | ---- | ---- | ---- |
-| TX   | RX   | 5V   | GND  |
+| PE1  | PE0  | 5V   | GND  |
 
-The signal pins are connected to PE1 (TX) and PE0 (RX) on UART8.
+The signal pins are connected by default to TX (PE1) and RX (PE0) on UART8.
 
 
 ### Expansion Port G
@@ -149,15 +151,15 @@ The connector type is 6-pin JST-GH, with the following pinout:
 
 | Pin1 | Pin2 | Pin3 | Pin4 | Pin5 | Pin6 |
 | ---- | ---- | ---- | ---- | ---- | ---- |
-| 5V   | TX   | RX   | SCL  | SDA  | GND  |
+| 5V   | PC6  | PC7  | PB10 | PB11 | GND  |
 
 This socket is Pixhawk GPS compatible.
 
-The signal pins are connected to PB10 (SCL), PB11 (SDA) on I2C2; and PC6 (TX), PC7 (RX) on UART6.
+The signal pins are connected by default to TX (PC6), RX (PC7) on UART6;
+and SCL (PB10), SDA (PB11) on I2C2.
 
 Port G is an alternative to Ports B and C. Either Port G can be implemented,
 or Ports B and C - but not both.
-
 
 
 ## MCU Resource Allocation
@@ -189,8 +191,8 @@ or Ports B and C - but not both.
 | PB5     | T3CH2               | Servo 2          |                                 |
 | PB6     | T4CH1 / TX1 / SCL1  | AUX              |                                 |
 | PB7     | T4CH2 / RX1 / SDA1  | SBUS             |                                 |
-| PB8     | T16CH1              | Gyro INT         | Note²                           |
-| PB9     | T16CH2              | Gyro INT         | Note²                           |
+| PB8     | T16CH1              | Gyro INT1        | Note²                           |
+| PB9     | T17CH1              | Gyro INT2        | Note²                           |
 | PB10    | TX3 / SCL2 / T2CH3  | Port C           |                                 |
 | PB11    | RX3 / SDA2 / T2CH4  | Port C           |                                 |
 | PB12    | SPI2 NSS            | Flash            |                                 |
@@ -201,8 +203,8 @@ or Ports B and C - but not both.
 | PC0     | ADC10               | Vbat             |                                 |
 | PC1     | ADC11               | Vx / Vbec        |                                 |
 | PC2     | ADC12               | 5V / Vbus        |                                 |
-| PC3     | ADC13               |                  |                                 |
-| PC4     | ADC14               |                  |                                 |
+| PC3     | ADC13               | Ibec             | Optional                        |
+| PC4     | ADC14               | Ibus             | Optional                        |
 | PC5     | ADC15               |                  |                                 |
 | PC6     | TX6 / T8CH1         | Port B           |                                 |
 | PC7     | RX6 / T8CH2         | Port B           |                                 |
@@ -212,8 +214,8 @@ or Ports B and C - but not both.
 | PC11    |                     |                  |                                 |
 | PC12    | TX5                 | Port E           |                                 |
 | PC13    |                     |                  | Note³                           |
-| PC14    |                     |                  |                                 |
-| PC15    |                     |                  |                                 |
+| PC14    |                     |                  | Note³                           |
+| PC15    |                     |                  | Note³                           |
 |||||
 | PD0     | GPIO                | LED Green        |                                 |
 | PD1     | GPIO                | LED Red          |                                 |

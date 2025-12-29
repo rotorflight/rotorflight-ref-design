@@ -200,12 +200,12 @@ or Ports B and C - but not both.
 | PB14    | SPI2 MISO           | Flash            |                                 |
 | PB15    | SPI2 MOSI           | Flash            |                                 |
 |||||
-| PC0     | ADC10               | Vbat             |                                 |
-| PC1     | ADC11               | Vx / Vbec        |                                 |
-| PC2     | ADC12               | 5V / Vbus        |                                 |
-| PC3     | ADC13               | Ibec             | Optional                        |
-| PC4     | ADC14               | Ibus             | Optional                        |
-| PC5     | ADC15               |                  |                                 |
+| PC0     | ADC123_INP10        | Vbat             |                                 |
+| PC1     | ADC123_INP11        | Vx / Vbec        |                                 |
+| PC2     | ADC3_INP0           | 5V / Vbus        |                                 |
+| PC3     | ADC3_INP1           | Ibec             | Optional                        |
+| PC4     | ADC12_INP4          | Ibus             | Optional                        |
+| PC5     | ADC12_INP8          |                  |                                 |
 | PC6     | TX6 / T8CH1         | Port B           |                                 |
 | PC7     | RX6 / T8CH2         | Port B           |                                 |
 | PC8     |                     |                  |                                 |

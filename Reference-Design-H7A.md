@@ -9,6 +9,8 @@ The reference designs are considering only the aspects that have effect on the s
 
 The H7A design is for the STM32H743V (100 pins) chip.
 
+An example schematic is available [here](images/Rotorflight_H7A1_Ref_Design_v1.0.pdf)
+
 
 ## Variants
 
